@@ -7,8 +7,45 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h1>BizTone Converter</h1>
-    <p>Sprint 2에서 UI가 개발될 예정입니다.</p>
+    <div class="container">
+        <header>
+            <h1>BizTone Converter</h1>
+        </header>
+        <main class="main-content">
+            <section class="input-section card">
+                <h2>원문 입력</h2>
+                <textarea id="original-text" placeholder="여기에 변환할 텍스트를 입력하세요." maxlength="500"></textarea>
+                <div class="char-count">
+                    <span id="current-char-count">0</span> / 500
+                </div>
+                
+                <div class="target-selection">
+                    <h3>변환 대상</h3>
+                    <label>
+                        <input type="radio" name="target" value="상사" checked> 상사
+                    </label>
+                    <label>
+                        <input type="radio" name="target" value="타팀 동료"> 타팀 동료
+                    </label>
+                    <label>
+                        <input type="radio" name="target" value="고객"> 고객
+                    </label>
+                </div>
+                
+                <button id="convert-button" class="btn primary">변환하기</button>
+            </section>
+            
+            <section class="output-section card">
+                <h2>변환 결과</h2>
+                <div id="converted-text-display" class="converted-text-display">
+                    변환된 텍스트가 여기에 표시됩니다.
+                </div>
+                <button id="copy-button" class="btn secondary" style="display: none;">복사하기</button>
+                <div id="feedback-message" class="feedback-message"></div>
+                <div id="error-message" class="error-message"></div>
+            </section>
+        </main>
+    </div>
     <script src="js/script.js"></script>
 </body>
 </html>
