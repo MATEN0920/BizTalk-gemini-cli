@@ -1,0 +1,106 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": 1,
+        "title": "개발 환경 설정 및 가상 환경 구축",
+        "description": "프로젝트를 시작하기 위한 기본 폴더 구조를 생성하고, Python 가상 환경 및 환경 변수 설정을 완료한다.",
+        "details": "1. 프로젝트 루트에 `backend/`와 `frontend/` 디렉토리를 생성한다.\n2. `.venv` 가상 환경을 생성하고 활성화한다.\n3. `requirements.txt`에 `flask`, `python-dotenv`, `flask-cors`, `groq`를 추가하고 설치한다.\n4. `.env` 파일을 생성하여 `GROQ_API_KEY`를 정의하고 `.gitignore`에 추가한다.",
+        "testStrategy": "가상 환경 내에서 `pip list`를 실행하여 필수 패키지가 모두 설치되었는지 확인하고, `.env` 파일의 로드 여부를 간단한 스크립트로 검증한다.",
+        "priority": "high",
+        "dependencies": [],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 2,
+        "title": "Flask 백엔드 서버 기본 구조 및 정적 파일 라우팅",
+        "description": "Flask를 사용하여 기본 서버를 구축하고, 프론트엔드 정적 파일을 서빙할 수 있도록 설정한다.",
+        "details": "1. `backend/app.py`에서 Flask 인스턴스를 생성한다.\n2. `frontend/` 디렉토리를 `static_folder`와 `template_folder`로 설정한다.\n3. `@app.route('/')` 경로에서 `index.html`을 반환하도록 설정한다.\n4. CORS를 설정하여 프론트엔드와의 통신을 허용한다.",
+        "testStrategy": "서버 실행 후 브라우저에서 `localhost:5000` 접속 시 `frontend/index.html` 내용이 정상적으로 표시되는지 확인한다.",
+        "priority": "high",
+        "dependencies": [
+          1
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 3,
+        "title": "반응형 프론트엔드 UI 레이아웃 구현",
+        "description": "PRD의 디자인 가이드에 따라 HTML과 CSS를 사용하여 반응형 레이아웃을 구현한다.",
+        "details": "1. `index.html`에 500자 제한의 `textarea`, 대상 선택(상사, 동료, 고객) `select`, 변환 버튼, 결과창을 배치한다.\n2. `style.css`에서 Flexbox 또는 Grid를 사용하여 데스크톱(2단) 및 모바일(세로 스택) 레이아웃을 구현한다.\n3. Primary Color(#4A90E2) 및 Secondary Color(#F5F7FA)를 적용하고 Pretendard 글꼴을 설정한다.",
+        "testStrategy": "브라우저 개발자 도구를 사용하여 다양한 화면 너비(375px, 768px, 1440px)에서 레이아웃이 깨지지 않고 변하는지 확인한다.",
+        "priority": "medium",
+        "dependencies": [
+          2
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 4,
+        "title": "Groq AI 연동 및 프롬프트 엔지니어링 구현",
+        "description": "Groq AI API를 연동하고 대상별(Upward, Lateral, External) 최적화된 말투 변환 로직을 작성한다.",
+        "details": "1. `backend/app.py`에 `/api/convert` POST 엔드포인트를 생성한다.\n2. `groq` 라이브러리를 사용하여 `moonshotai/kimi-k2-instruct-0905` 모델을 호출한다.\n3. '상사', '동료', '고객' 각각에 대한 System Prompt를 설계한다.\n   - 상사: 정중한 격식체, 결론 중심\n   - 동료: 상호 존중, 협조 요청 형식\n   - 고객: 극존칭, 전문성 강조",
+        "testStrategy": "Postman이나 Curl을 사용하여 `/api/convert`에 텍스트와 대상 값을 보내고, 의도한 말투로 변환된 JSON 응답이 오는지 확인한다.",
+        "priority": "high",
+        "dependencies": [
+          2
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 5,
+        "title": "프론트엔드 JavaScript 비동기 통신 및 기능 구현",
+        "description": "API 호출, 실시간 글자 수 체크, 클립보드 복사 등 주요 인터랙션을 구현한다.",
+        "details": "1. `js/script.js`에서 Fetch API를 사용하여 백엔드와 비동기 통신을 구현한다.\n2. 변환 중에는 버튼 내부에 로딩 스피너를 표시한다.\n3. `textarea` 입력 시 실시간으로 글자 수를 계산하여 '현재/500' 형식으로 업데이트한다.\n4. '복사하기' 버튼 클릭 시 `navigator.clipboard` API를 사용하고 성공 시 토스트 메시지를 표시한다.",
+        "testStrategy": "글자 수 카운터가 동작하는지, 변환 버튼 클릭 시 결과가 우측 카드에 표시되는지, 복사 버튼이 실제로 클립보드에 텍스트를 담는지 수동 테스트한다.",
+        "priority": "medium",
+        "dependencies": [
+          3,
+          4
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 6,
+        "title": "오류 처리 및 사용자 피드백 시스템 추가",
+        "description": "API 호출 실패 대응 로직과 사용자 만족도 피드백 기능을 추가한다.",
+        "details": "1. API 호출 실패 시 사용자에게 알림 메시지와 '재시도' 버튼을 표시한다.\n2. 결과창 하단에 '도움됨/도움 안 됨' 버튼을 추가하고 클릭 시 서버에 로그를 남기거나 알림을 띄운다.\n3. 500자 초과 입력 시 경고 메시지를 표시하고 변환 요청을 차단한다.",
+        "testStrategy": "API 키를 일부러 틀리게 설정하여 에러 메시지가 표시되는지 확인하고, 500자 이상의 텍스트를 입력하여 제한 로직을 검증한다.",
+        "priority": "low",
+        "dependencies": [
+          5
+        ],
+        "status": "pending",
+        "subtasks": []
+      },
+      {
+        "id": 7,
+        "title": "Vercel 배포 설정 및 최적화",
+        "description": "Vercel을 통해 서비스를 배포하기 위한 구성 파일을 작성하고 배포를 완료한다.",
+        "details": "1. 프로젝트 루트에 `vercel.json`을 작성하여 Flask 앱(Python Runtime)을 핸들링한다.\n2. `backend/app.py`에서 `app` 객체를 익스포트하여 Vercel 서버리스 함수가 인식하도록 한다.\n3. Vercel 대시보드에서 `GROQ_API_KEY` 환경 변수를 등록한다.\n4. 빌드 및 배포 후 최종 URL을 점검한다.",
+        "testStrategy": "배포된 프로덕션 URL에 접속하여 전체 시나리오(입력-변환-복사)가 정상 작동하는지 최종 점검한다.",
+        "priority": "medium",
+        "dependencies": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "status": "pending",
+        "subtasks": []
+      }
+    ],
+    "metadata": {
+      "created": "2026-02-05T05:06:25.919Z",
+      "updated": "2026-02-05T05:06:25.919Z",
+      "description": "Tasks for master context"
+    }
+  }
+}
