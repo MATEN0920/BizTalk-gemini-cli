@@ -34,12 +34,45 @@ def convert_text():
     if not original_text or not target:
         return jsonify({"error": "텍스트와 변환 대상은 필수입니다."}), 400
 
-    # Sprint 1: 실제 Groq API 호출 대신 더미 응답 반환
-    dummy_response = f"'{original_text}'를 '{target}'에게 보내는 말투로 변환한 결과입니다. (이것은 더미 응답입니다.)"
+    # 대상별 프롬프트 정의
+    prompts = {
+        "상사": "다음 문장을 상사에게 보고하는 정중하고 격식 있는 비즈니스 말투로 변환해 주세요. 결론부터 명확하게 제시하고 신뢰성을 강조해 주세요.",
+        "타팀 동료": "다음 문장을 타팀 동료에게 협업을 요청하는 친절하고 상호 존중하는 비즈니스 말투로 변환해 주세요. 요청 사항과 마감 기한을 명확히 전달해 주세요.",
+        "고객": "다음 문장을 고객에게 전문성과 서비스 마인드를 강조하는 극존칭의 비즈니스 말투로 변환해 주세요. 안내, 공지, 사과 등의 목적에 부합하게 작성해 주세요."
+    }
+
+    system_prompt = prompts.get(target)
+
+    if not system_prompt:
+        return jsonify({"error": "유효하지 않은 변환 대상입니다."}), 400
+
+    if groq_client is None:
+        return jsonify({"error": "Groq API 클라이언트가 초기화되지 않았습니다. API 키를 확인해주세요."}), 500
+
+    try:
+        chat_completion = groq_client.chat.completions.create(
+            messages=[
+                {
+                    "role": "system",
+                    "content": system_prompt,
+                },
+                {
+                    "role": "user",
+                    "content": original_text,
+                }
+            ],
+            model="moonshotai/kimi-k2-instruct-0905",
+            temperature=0.7, # 텍스트 생성의 다양성 조절
+            max_tokens=500, # 생성될 텍스트의 최대 길이
+        )
+        converted_text = chat_completion.choices[0].message.content
+    except Exception as e:
+        print(f"Groq API 호출 오류: {e}")
+        return jsonify({"error": "텍스트 변환 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요."}), 500
     
     response_data = {
         "original_text": original_text,
-        "converted_text": dummy_response,
+        "converted_text": converted_text,
         "target": target
     }
     
